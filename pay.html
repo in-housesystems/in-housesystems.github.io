@@ -109,6 +109,13 @@
       white-space: nowrap;
     }
     .btn:hover { transform: translateY(-1px); }
+    :focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+    .skip-link {
+      position: fixed; left: 12px; top: 8px; z-index: 100; transform: translateY(-150%);
+      background: var(--mint); color: var(--navy); padding: 9px 14px; border-radius: 999px;
+      font-weight: 700; text-decoration: none;
+    }
+    .skip-link:focus { transform: translateY(0); }
     .btn-outline {
       border: 1px solid var(--ink);
       color: var(--ink);
@@ -239,6 +246,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="nav">
     <div class="nav-inner">
       <a class="brand" href="index.html">
@@ -249,7 +257,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="pay">
       <div class="wrap">
         <p class="kicker">Payments</p>

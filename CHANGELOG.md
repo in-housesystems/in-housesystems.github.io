@@ -2,6 +2,13 @@
 
 Newest first. This is the human list of what went live. GitHub still has the technical commits.
 
+## Sep 5, 2026 — Keyboard navigation polish
+
+- Added keyboard-visible skip links and stronger focus outlines on the homepage and Pay page.
+- Labeled the homepage section navigation for screen readers.
+- Homepage offer copy, payment instructions, booking links, and URLs did not change.
+- Added ignore rules for local scratch files.
+
 ## Sep 5, 2026 — Homepage links limited to contact
 
 - Removed the homepage links to Pay and the Lab Savings Calculator until those pages are ready
