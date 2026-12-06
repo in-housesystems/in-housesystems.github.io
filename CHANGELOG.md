@@ -2,6 +2,15 @@
 
 Newest first. This is the human list of what went live. GitHub still has the technical commits.
 
+## Dec 6, 2026 — Short homepage a dentist can read fast
+
+- The first screen says we set up in-house labs at dental practices, then one sentence on crowns, nightguards, models, outside lab bills, and turnaround.
+- How it works is three short steps, starting with a free consult. Who it is for and what you get sit under that.
+- The $7,500 terms and “IHS installs, trains, and supports.” did not change. There is still no buy button.
+- The main button is Request a free consult, which emails jpatterson@in-housesystems.com. The public site has no Pay link.
+- The pay page was rebuilt as an unlisted client page. After a consult, invoices go out by email with a secure pay link. It is not linked from the homepage or footer, and is set not to appear in search results.
+- The long problem list and the Stage 2 milling section came off the homepage.
+
 ## Sep 5, 2026 — Keyboard navigation polish
 
 - Added keyboard-visible skip links and stronger focus outlines on the homepage and Pay page.

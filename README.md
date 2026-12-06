@@ -2,9 +2,9 @@
 
 https://in-housesystems.com
 
-Company website for In-House Systems LLC. For dental practices that want to print appliances in-house instead of sending them to a lab.
+Company website for In-House Systems LLC. For dentists and practice owners. We set up an in-house lab so crowns, nightguards, and models are made in the office. That cuts outside lab bills and shortens turnaround.
 
-The homepage is the 120-day printing proof pilot offer. **Request a review** books a 15-minute lab savings review on the IHS calendar. This is a company site, not a patient chart and not a clinical app.
+The homepage is one short page. **Request a free consult** emails jpatterson@in-housesystems.com. There is no public payment button. This is a company site, not a patient chart and not a clinical app.
 
 ## Pages
 
@@ -12,8 +12,8 @@ The first three live in this repo. The rest are separate apps on the same domain
 
 | URL | What it is |
 |---|---|
-| `/` | Company offer |
-| `/pay.html` | How to pay an IHS invoice (not payroll) |
+| `/` | Short company homepage |
+| `/pay.html` | Unlisted client page: invoices are emailed after a consult (not linked from the public site, not payroll) |
 | `/calculator.html` | Redirects to the calculator app |
 | `/practice-savings-calculator/` | Lab savings calculator |
 | `/payday-log/` | Internal payroll log |

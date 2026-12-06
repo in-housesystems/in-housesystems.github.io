@@ -3,74 +3,72 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>In-House Systems — 120-Day In-House Printing Proof Pilot</title>
-  <meta name="description" content="Prove in-house printing savings before buying equipment. IHS 120-day proof pilot: lab equipment at $0, $7,500 fee with a savings guarantee, no purchase obligation.">
+  <title>In-House Systems — We set up in-house labs at dental practices</title>
+  <meta name="description" content="We set up an in-house lab at your dental practice so crowns, nightguards, and models are made in the office. That cuts outside lab bills and shortens turnaround." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bone: #f3eee4;
-      --bone-2: #ebe4d6;
       --ink: #111111;
       --muted: #5a574e;
       --navy: #10141c;
-      --navy-2: #171c26;
       --mint: #7fe0b8;
-      --mint-deep: #5ec99a;
-      --line: rgba(17, 17, 17, 0.1);
-      --max: 1080px;
-      --wide: 1180px;
+      --line: rgba(17, 17, 17, 0.12);
+      --max: 760px;
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    html, body { margin: 0; padding: 0; overflow-x: hidden; }
+    html, body { margin: 0; padding: 0; }
     body {
       font-family: Inter, system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
-      background-color: var(--bone);
-      background-image:
-        linear-gradient(rgba(17, 17, 17, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(17, 17, 17, 0.045) 1px, transparent 1px);
-      background-size: 56px 56px;
+      background: var(--bone);
       color: var(--ink);
       line-height: 1.5;
-      font-size: 17px;
+      font-size: 18px;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; }
-    img { max-width: 100%; }
+    :focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+
+    .skip-link {
+      position: fixed;
+      left: 12px;
+      top: 8px;
+      z-index: 100;
+      transform: translateY(-150%);
+      background: var(--mint);
+      color: var(--navy);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { transform: translateY(0); }
 
     .wrap {
       width: min(var(--max), calc(100% - 48px));
       margin: 0 auto;
     }
-    .wrap-wide {
-      width: min(var(--wide), calc(100% - 48px));
-      margin: 0 auto;
-    }
 
-    /* —— Header —— */
     header.nav {
       position: sticky;
       top: 0;
       z-index: 40;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(243, 238, 228, 0.82);
+      background: rgba(243, 238, 228, 0.92);
       border-bottom: 1px solid var(--line);
     }
     .nav-inner {
-      width: min(var(--wide), calc(100% - 48px));
-      max-width: 100%;
-      min-width: 0;
+      width: min(var(--max), calc(100% - 48px));
       margin: 0 auto;
+      min-height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      min-height: 68px;
+      gap: 16px;
     }
     .brand {
       display: flex;
@@ -96,368 +94,146 @@
       font-weight: 700;
       letter-spacing: 0.06em;
     }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .nav-links a {
-      text-decoration: none;
-      font-weight: 500;
-    }
-    .nav-links a:hover { color: var(--ink); }
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      font-weight: 600;
-      font-size: 14px;
+      font-weight: 700;
+      font-size: 16px;
       letter-spacing: -0.01em;
       border-radius: 999px;
-      padding: 11px 18px;
-      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
-      white-space: nowrap;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    :focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
-    .skip-link {
-      position: fixed; left: 12px; top: 8px; z-index: 100; transform: translateY(-150%);
-      background: var(--mint); color: var(--navy); padding: 9px 14px; border-radius: 999px;
-      font-weight: 700; text-decoration: none;
-    }
-    .skip-link:focus { transform: translateY(0); }
-    .btn-outline {
-      border: 1px solid var(--ink);
-      color: var(--ink);
-      background: transparent;
-    }
-    .btn-fill {
-      background: var(--navy);
-      color: #fff;
-      border: 1px solid var(--navy);
-    }
-    .btn-mint {
+      padding: 14px 22px;
       background: var(--mint);
       color: var(--navy);
       border: 1px solid var(--mint);
-      font-weight: 700;
+      white-space: nowrap;
     }
+    .btn:hover { background: #6ad4aa; }
 
-    .shout {
-      font-size: clamp(2.6rem, 8vw, 6.5rem);
-      line-height: 0.95;
-      letter-spacing: -0.03em;
+    .hero { padding: 56px 0 72px; }
+    h1 {
+      font-size: clamp(2.15rem, 5.2vw, 3.55rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
       font-weight: 800;
       text-transform: uppercase;
-      color: var(--ink);
-      margin: 0 0 28px;
-      white-space: normal;
-    }
-    /* —— Hero —— */
-    .hero {
-      padding: 88px 0 56px;
-      border-bottom: 1px solid var(--line);
-    }
-    .kicker {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 18px;
-    }
-    h1 {
-      font-size: clamp(2.4rem, 5vw, 4.15rem);
-      line-height: 1.05;
-      letter-spacing: -0.045em;
-      font-weight: 650;
       margin: 0 0 22px;
+      hyphens: none;
+    }
+    .sub {
+      margin: 0 0 32px;
+      max-width: 34em;
+      font-size: 1.2rem;
+      line-height: 1.45;
       color: var(--ink);
     }
-    @media (min-width: 861px) {
-      h1 { white-space: nowrap; }
+
+    section.block { padding: 8px 0 80px; }
+    h2 {
+      font-size: 1.55rem;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      font-weight: 700;
+      margin: 0 0 28px;
     }
-    h1 em {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-style: italic;
-      font-weight: 400;
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 28px;
+    }
+    .steps li {
+      margin: 0;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+    .steps .n {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .steps h3 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
       letter-spacing: -0.02em;
     }
-    .path-a {
-      font-size: 1.15rem;
+    .steps p {
+      margin: 0;
       color: var(--muted);
-      margin: 0 0 28px;
-      max-width: 44em;
-      line-height: 1.5;
+      max-width: 36em;
+    }
+
+    .fit h2 { margin-top: 12px; }
+    .fit h2 + p,
+    .lead {
+      margin: 0 0 36px;
+      font-size: 1.15rem;
+      max-width: 34em;
+    }
+    .path-a {
+      margin: 0 0 18px;
+      font-size: 1.15rem;
+      font-weight: 600;
     }
     .terms {
       list-style: none;
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 12px;
-      margin: 0 0 32px;
+      margin: 0 0 28px;
       padding: 0;
+      display: grid;
+      gap: 14px;
     }
     .terms li {
       margin: 0;
-      padding: 16px 18px 15px;
-      background: rgba(255, 252, 247, 0.72);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      font-size: 14.5px;
+      padding-left: 16px;
+      border-left: 3px solid var(--mint);
+      font-size: 1.05rem;
+    }
+    .fine {
+      margin: 0 0 10px;
       color: var(--muted);
-      line-height: 1.4;
+      font-size: 1rem;
+      max-width: 40em;
     }
-    .terms li::before {
-      content: "";
-      display: block;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--mint-deep);
-      margin-bottom: 10px;
-    }
-    .terms li strong {
-      display: block;
-      color: var(--ink);
-      font-size: 15px;
-      font-weight: 650;
-      letter-spacing: -0.02em;
-      margin-bottom: 4px;
-    }
-    .terms li strong:only-child { margin-bottom: 0; }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-
-    /* —— Sections —— */
-    section { padding: 72px 0; }
-    .sec-label {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 12px;
-    }
-    h2 {
-      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
-      letter-spacing: -0.035em;
-      line-height: 1.15;
-      font-weight: 650;
-      margin: 0 0 32px;
-    }
-
-    /* Problem cards */
-    #problem { padding-top: 56px; }
-    .problems {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .card {
-      background: rgba(255, 252, 247, 0.72);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 24px 24px 22px;
-    }
-    .card h3 {
-      margin: 0 0 6px;
-      font-size: 1.12rem;
-      letter-spacing: -0.025em;
-      font-weight: 650;
-    }
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 15.5px;
-      line-height: 1.45;
-    }
-
-    /* Steps */
-    .steps {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr;
-      gap: 14px;
-    }
-    .step {
-      background: rgba(255, 252, 247, 0.72);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 24px 20px 22px;
-    }
-    .step .n {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: 0.08em;
-      margin-bottom: 18px;
-    }
-    .step .n span { color: var(--mint-deep); }
-    .step h3 {
-      margin: 0 0 6px;
-      font-size: 1.2rem;
-      letter-spacing: -0.03em;
-      font-weight: 650;
-    }
-    .step p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.4; }
-
-    /* Guarantee */
-    .guar-band {
-      padding: 0 0 72px;
-    }
-    .guar {
-      background: var(--navy);
-      color: #eef2ee;
-      border-radius: 28px;
-      padding: 48px 48px 40px;
-    }
-    .guar .sec-label { color: var(--mint); }
-    .guar h2 {
-      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
-      line-height: 1.28;
-      letter-spacing: -0.03em;
-      max-width: 22em;
-      color: #fff;
-      margin: 0 0 12px;
-    }
-    .guar-note {
-      margin: 0 0 20px;
-      color: #b7bfc8;
-      font-size: 14px;
-      font-weight: 500;
-    }
-    .guar-ex {
-      display: inline-block;
-      max-width: 100%;
-      background: rgba(127, 224, 184, 0.12);
-      border: 1px solid rgba(127, 224, 184, 0.35);
-      color: var(--mint);
-      border-radius: 999px;
-      padding: 10px 16px;
-      font-size: 14.5px;
-      font-weight: 600;
-      margin-bottom: 28px;
-    }
-    .day120 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    .day120 div {
-      background: var(--navy-2);
-      border-radius: 16px;
-      padding: 20px 20px 18px;
-    }
-    .day120 strong {
-      display: block;
-      margin-bottom: 6px;
-      color: #fff;
-      font-size: 14px;
-      letter-spacing: 0.02em;
-    }
-    .day120 p { margin: 0; color: #b7bfc8; font-size: 15px; }
-
-    /* CTA */
-    .cta-band {
-      background: var(--navy);
-      color: #eef2ee;
-      padding: 80px 0;
-    }
-    .cta-band h2 {
-      color: #fff;
-      margin: 0 0 12px;
-      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
-    }
-    .cta-band p {
-      color: #b7bfc8;
-      font-size: 1.15rem;
-      margin: 0 0 28px;
-      max-width: 32em;
-    }
-    .cta-band .btn { padding: 14px 22px; font-size: 15px; }
-
-    /* Stage 2 — after CTA, bigger but not the main offer */
-    .stage2 {
-      padding: 88px 0 96px;
-      background: var(--bone-2);
-      border-top: 1px solid var(--line);
-    }
-    .stage2-inner {
-      max-width: 48em;
-      padding-left: 32px;
-      border-left: 3px solid rgba(17, 17, 17, 0.16);
-    }
-    .stage2 .sec-label { margin-bottom: 14px; }
-    .stage2 h2 {
-      margin: 0 0 24px;
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-family: "Instrument Serif", Georgia, serif;
-      font-style: italic;
-      font-weight: 400;
-      letter-spacing: -0.025em;
-    }
-    .stage2 p {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.6;
-      max-width: 42em;
-    }
-    .stage2 p:last-child { margin-bottom: 0; }
+    .again { margin-top: 36px; }
 
     footer {
-      padding: 28px 0 36px;
-      font-size: 13px;
-      color: var(--muted);
-      background: var(--bone);
       border-top: 1px solid var(--line);
+      padding: 28px 0 40px;
+      font-size: 14px;
+      color: var(--muted);
     }
     .foot {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
+      gap: 12px 20px;
       flex-wrap: wrap;
       align-items: center;
     }
     .foot-meta {
       display: flex;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
-      align-items: center;
     }
     footer a { text-decoration: none; }
     footer a:hover { color: var(--ink); }
 
-    @media (max-width: 860px) {
-      .hero { padding: 56px 0 40px; }
-      .problems, .steps, .day120, .terms {
-        grid-template-columns: 1fr;
-      }
-      .nav-links { display: none; }
-      .wrap, .wrap-wide, .nav-inner {
-        width: min(calc(100% - 24px), var(--wide));
-        max-width: 100%;
-      }
-      .nav-inner { gap: 8px; }
-      .brand { font-size: 13.5px; gap: 8px; }
-      .mark { min-width: 44px; height: 28px; font-size: 10.5px; padding: 0 9px; }
-      .nav-inner .btn { padding: 8px 11px; font-size: 12.5px; flex-shrink: 0; }
-      h1 { font-size: clamp(1.95rem, 8vw, 2.55rem); }
-      .path-a { max-width: none; }
-      .guar-ex {
-        white-space: normal;
-        line-height: 1.4;
-        border-radius: 14px;
-      }
-      section { padding: 56px 0; }
-      #problem { padding-top: 48px; }
-      .guar { padding: 32px 24px; border-radius: 22px; }
-      .guar-band { padding-bottom: 56px; }
-      .stage2 { padding: 64px 0 72px; }
-      .stage2-inner { padding-left: 20px; }
-      .cta-band { padding: 64px 0; }
+    @media (max-width: 640px) {
+      .wrap, .nav-inner { width: min(100% - 32px, var(--max)); }
+      .nav-inner { min-height: 56px; gap: 10px; }
+      .brand { font-size: 14px; }
+      .brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .mark { min-width: 44px; height: 28px; font-size: 11px; }
+      .nav-inner .btn { padding: 10px 14px; font-size: 14px; }
+      .hero { padding: 28px 0 48px; }
+      h1 { font-size: clamp(1.9rem, 9vw, 2.45rem); margin-bottom: 16px; }
+      .sub { font-size: 1.05rem; margin-bottom: 22px; }
+      section.block { padding-bottom: 56px; }
     }
   </style>
 </head>
@@ -467,122 +243,60 @@
     <div class="nav-inner">
       <a class="brand" href="#top">
         <span class="mark">IHS</span>
-        In-House Systems
+        <span class="brand-name">In-House Systems</span>
       </a>
-      <nav class="nav-links" aria-label="Page sections">
-        <a href="#problem">Problem</a>
-        <a href="#how">How it works</a>
-        <a href="#guarantee">Guarantee</a>
-      </nav>
-      <a class="btn btn-outline" href="https://calendar.app.google/nBHV3GNvAMhiWjXY6" target="_blank" rel="noopener">Request a review</a>
+      <a class="btn" href="mailto:jpatterson@in-housesystems.com?subject=Request%20a%20free%20consult">Free consult</a>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
-      <div class="wrap-wide">
-        <p class="kicker">The 120-Day In-House Printing Proof Pilot</p>
-        <p class="shout">WE SET UP IN-HOUSE LABS AT DENTAL PRACTICES</p>
-        <h1>Prove the <em>savings</em><br>before buying the equipment.</h1>
+      <div class="wrap">
+        <h1>WE SET UP<br>IN-HOUSE LABS<br>AT DENTAL PRACTICES</h1>
+        <p class="sub">Crowns, nightguards, and models are made in your office, which cuts outside lab bills and shortens turnaround.</p>
+        <a class="btn" href="mailto:jpatterson@in-housesystems.com?subject=Request%20a%20free%20consult">Request a free consult</a>
+      </div>
+    </section>
+
+    <section class="block" id="how">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>
+            <span class="n">1</span>
+            <h3>Free consult</h3>
+            <p>Request a consult and share a month of lab invoices.</p>
+          </li>
+          <li>
+            <span class="n">2</span>
+            <h3>Setup</h3>
+            <p>We set up the lab in your office and train the team.</p>
+          </li>
+          <li>
+            <span class="n">3</span>
+            <h3>In the office</h3>
+            <p>Crowns, nightguards, and models are made in the practice, with a shorter turnaround.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block fit" id="who">
+      <div class="wrap">
+        <h2>Who it is for</h2>
+        <p class="lead">Dental practices that send crowns, nightguards, and models to an outside lab.</p>
+
+        <h2>What you get</h2>
         <p class="path-a">IHS installs, trains, and supports.</p>
         <ul class="terms">
           <li><strong>All lab equipment at $0</strong></li>
           <li><strong>$7,500 fee</strong> + refund the difference.</li>
           <li><strong>Day 120:</strong> buy and keep, or remove. No purchase obligation.</li>
         </ul>
-        <div class="hero-actions">
-          <a class="btn btn-fill" href="https://calendar.app.google/nBHV3GNvAMhiWjXY6" target="_blank" rel="noopener">Request a review</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="problem">
-      <div class="wrap">
-        <h2>The outsourcing problem</h2>
-        <div class="problems">
-          <article class="card">
-            <h3>High lab fees</h3>
-            <p>Labs charge a markup on every case. That money leaves the practice.</p>
-          </article>
-          <article class="card">
-            <h3>Slow turnaround</h3>
-            <p>Cases wait days or weeks at the lab. Same-day dentistry does not work when the appliance is out of the building.</p>
-          </article>
-          <article class="card">
-            <h3>Back-and-forth</h3>
-            <p>Calls and emails create delays and communication gaps.</p>
-          </article>
-          <article class="card">
-            <h3>Less control</h3>
-            <p>You do not control the appliance. The changes you want often do not come back.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="how">
-      <div class="wrap">
-        <h2>How the pilot works</h2>
-        <div class="steps">
-          <article class="step">
-            <div class="n"><span>01</span></div>
-            <h3>Lab savings review</h3>
-            <p>Get current lab spend and see what in-house could save you.</p>
-          </article>
-          <article class="step">
-            <div class="n"><span>02</span></div>
-            <h3>Install</h3>
-            <p>System configured in-practice</p>
-          </article>
-          <article class="step">
-            <div class="n"><span>03</span></div>
-            <h3>Train + support</h3>
-            <p>Staff trained, SOPs, cases supported</p>
-          </article>
-          <article class="step">
-            <div class="n"><span>04</span></div>
-            <h3>Prove</h3>
-            <p>Track savings, turnaround, and production.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <div class="guar-band" id="guarantee">
-      <div class="wrap">
-        <div class="guar">
-          <p class="sec-label">The guarantee</p>
-          <h2>If verified savings during the 120-day pilot don’t equal the $7,500 implementation fee, IHS refunds the difference.</h2>
-          <p class="guar-note">Subject to conditions.</p>
-          <div class="guar-ex">Example: Save $6,000 and IHS refunds $1,500.</div>
-          <div class="day120">
-            <div>
-              <strong>At day 120 — if it works:</strong>
-              <p>Purchase permanent equipment and keep the system running.</p>
-            </div>
-            <div>
-              <strong>If it doesn’t:</strong>
-              <p>Pilot equipment is removed. No purchase obligation.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <section class="cta-band" id="review">
-      <div class="wrap">
-        <h2>15-minute Lab Savings Review</h2>
-        <p>Bring one month of lab invoices. IHS will estimate the in-house opportunity and potential savings.</p>
-        <a class="btn btn-mint" href="https://calendar.app.google/nBHV3GNvAMhiWjXY6" target="_blank" rel="noopener">Request a review</a>
-      </div>
-    </section>
-
-    <section class="stage2">
-      <div class="wrap stage2-inner">
-        <p class="sec-label">Optional next step</p>
-        <h2>Stage 2</h2>
-        <p>Printing is the offer. Prove savings in-house first.</p>
-        <p>After printing is proven, milling can be evaluated as an optional Stage 2. It is not part of the starting pilot.</p>
+        <p class="fine">If verified savings during the 120-day pilot don’t equal the $7,500 implementation fee, IHS refunds the difference.</p>
+        <p class="fine">Subject to conditions.</p>
+        <p class="fine">Example: Save $6,000 and IHS refunds $1,500.</p>
+        <p class="again"><a class="btn" href="mailto:jpatterson@in-housesystems.com?subject=Request%20a%20free%20consult">Request a free consult</a></p>
       </div>
     </section>
   </main>

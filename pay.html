@@ -3,51 +3,58 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pay — In-House Systems</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Invoice — In-House Systems</title>
+  <meta name="description" content="For existing In-House Systems clients: after a consult, invoices are sent by email with a secure pay link." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bone: #f3eee4;
-      --bone-2: #ebe4d6;
       --ink: #111111;
       --muted: #5a574e;
       --navy: #10141c;
-      --navy-2: #171c26;
       --mint: #7fe0b8;
-      --mint-deep: #5ec99a;
-      --line: rgba(17, 17, 17, 0.1);
-      --max: 1080px;
-      --wide: 1180px;
+      --line: rgba(17, 17, 17, 0.12);
+      --max: 760px;
     }
 
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; overflow-x: hidden; }
+    html { scroll-behavior: smooth; }
+    html, body { margin: 0; padding: 0; }
     body {
       font-family: Inter, system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
-      background-color: var(--bone);
-      background-image:
-        linear-gradient(rgba(17, 17, 17, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(17, 17, 17, 0.045) 1px, transparent 1px);
-      background-size: 56px 56px;
+      background: var(--bone);
       color: var(--ink);
       line-height: 1.5;
-      font-size: 17px;
+      font-size: 18px;
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
     a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+
+    .skip-link {
+      position: fixed;
+      left: 12px;
+      top: 8px;
+      z-index: 100;
+      transform: translateY(-150%);
+      background: var(--mint);
+      color: var(--navy);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { transform: translateY(0); }
 
     .wrap {
       width: min(var(--max), calc(100% - 48px));
-      margin: 0 auto;
-    }
-    .wrap-wide {
-      width: min(var(--wide), calc(100% - 48px));
       margin: 0 auto;
     }
 
@@ -55,21 +62,17 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(243, 238, 228, 0.82);
+      background: rgba(243, 238, 228, 0.92);
       border-bottom: 1px solid var(--line);
     }
     .nav-inner {
-      width: min(var(--wide), calc(100% - 48px));
-      max-width: 100%;
-      min-width: 0;
+      width: min(var(--max), calc(100% - 48px));
       margin: 0 auto;
+      min-height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      min-height: 68px;
+      gap: 16px;
     }
     .brand {
       display: flex;
@@ -95,182 +98,101 @@
       font-weight: 700;
       letter-spacing: 0.06em;
     }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 14px;
-      letter-spacing: -0.01em;
-      border-radius: 999px;
-      padding: 11px 18px;
-      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
-      white-space: nowrap;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    :focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
-    .skip-link {
-      position: fixed; left: 12px; top: 8px; z-index: 100; transform: translateY(-150%);
-      background: var(--mint); color: var(--navy); padding: 9px 14px; border-radius: 999px;
-      font-weight: 700; text-decoration: none;
-    }
-    .skip-link:focus { transform: translateY(0); }
-    .btn-outline {
-      border: 1px solid var(--ink);
-      color: var(--ink);
-      background: transparent;
-    }
-    .btn-fill {
-      background: var(--navy);
-      color: #fff;
-      border: 1px solid var(--navy);
-    }
-    .btn-mint {
-      background: var(--mint);
-      color: var(--navy);
-      border: 1px solid var(--mint);
-      font-weight: 700;
-    }
 
     main { flex: 1; }
-    .pay {
-      padding: 80px 0 96px;
-    }
-    .pay .wrap { max-width: 760px; }
-    .kicker {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 18px;
-    }
+    .page { padding: 56px 0 80px; }
     h1 {
-      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
-      line-height: 1.08;
+      font-size: clamp(2rem, 4.8vw, 3.1rem);
+      line-height: 0.98;
       letter-spacing: -0.04em;
-      font-weight: 650;
+      font-weight: 800;
+      text-transform: uppercase;
       margin: 0 0 22px;
-    }
-    h1 em {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-style: italic;
-      font-weight: 400;
-      letter-spacing: -0.02em;
+      hyphens: none;
     }
     .lede {
-      font-size: 1.12rem;
-      color: var(--muted);
       margin: 0 0 28px;
+      max-width: 34em;
+      font-size: 1.2rem;
+      line-height: 1.45;
+    }
+    .detail {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 18px;
       max-width: 36em;
-      line-height: 1.5;
     }
-    .pay-card {
-      position: relative;
-      overflow: hidden;
-      background: var(--navy);
-      color: #fff;
-      border: 1px solid rgba(17, 17, 17, 0.16);
-      border-radius: 26px;
-      padding: 38px 38px 34px;
-      max-width: 40em;
-      box-shadow: 0 20px 50px rgba(16, 20, 28, 0.12);
+    .detail li {
+      margin: 0;
+      padding-left: 16px;
+      border-left: 3px solid var(--mint);
+      color: var(--muted);
+      font-size: 1.05rem;
     }
-    .pay-card::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto;
-      height: 4px;
-      background: var(--mint);
+    .contact {
+      margin: 36px 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 36em;
     }
-    .pay-card p {
-      margin: 0 0 14px;
-      color: #b7bfc8;
-      font-size: 16px;
-      line-height: 1.5;
-    }
-    .pay-card p:last-child { margin-bottom: 0; }
-    .pay-card strong { color: #fff; font-weight: 650; }
-    .pay-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 28px;
-    }
-    .phone {
-      display: inline-flex;
-      align-items: center;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--mint);
-      text-decoration: none;
-      padding: 11px 4px;
-    }
+    .contact a { font-weight: 600; color: var(--ink); text-decoration: none; }
+    .contact a:hover { text-decoration: underline; }
 
     footer {
-      padding: 28px 0 36px;
-      font-size: 13px;
-      color: var(--muted);
-      background: var(--bone);
       border-top: 1px solid var(--line);
+      padding: 28px 0 40px;
+      font-size: 14px;
+      color: var(--muted);
     }
     .foot {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
+      gap: 12px 20px;
       flex-wrap: wrap;
       align-items: center;
     }
     .foot-meta {
       display: flex;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
-      align-items: center;
     }
     footer a { text-decoration: none; }
     footer a:hover { color: var(--ink); }
 
-    @media (max-width: 860px) {
-      .wrap, .wrap-wide, .nav-inner {
-        width: min(calc(100% - 24px), var(--wide));
-        max-width: 100%;
-      }
-      .nav-inner { gap: 8px; }
-      .brand { font-size: 13.5px; gap: 8px; }
-      .mark { min-width: 44px; height: 28px; font-size: 10.5px; padding: 0 9px; }
-      .nav-inner .btn { padding: 8px 11px; font-size: 12.5px; flex-shrink: 0; }
-      .pay { padding: 48px 0 64px; }
-      .pay-card { padding: 30px 22px 26px; }
+    @media (max-width: 640px) {
+      .wrap, .nav-inner { width: min(100% - 32px, var(--max)); }
+      .nav-inner { min-height: 56px; gap: 10px; }
+      .brand { font-size: 14px; }
+      .mark { min-width: 44px; height: 28px; font-size: 11px; }
+      .page { padding: 28px 0 56px; }
+      h1 { font-size: clamp(1.9rem, 9vw, 2.45rem); margin-bottom: 16px; }
+      .lede { font-size: 1.05rem; margin-bottom: 22px; }
     }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <header class="nav">
     <div class="nav-inner">
       <a class="brand" href="index.html">
         <span class="mark">IHS</span>
-        In-House Systems
+        <span class="brand-name">In-House Systems</span>
       </a>
-      <a class="btn btn-outline" href="index.html">Back to home</a>
     </div>
   </header>
 
-  <main id="main-content">
-    <section class="pay">
+  <main id="main">
+    <section class="page">
       <div class="wrap">
-        <p class="kicker">Payments</p>
-        <h1>Pay <em>In-House Systems</em></h1>
-        <p class="lede">The 15-minute Lab Savings Review is free. The $7,500 pilot fee is paid after a signed agreement — not from this page.</p>
-        <div class="pay-card">
-          <p>There is no online checkout yet. For now, pay by emailed invoice.</p>
-          <p>Email <strong>jpatterson@in-housesystems.com</strong> with the subject line IHS payment, or call <strong>708-800-6129</strong>.</p>
-          <div class="pay-actions">
-            <a class="btn btn-fill" href="mailto:jpatterson@in-housesystems.com?subject=IHS%20payment">Email for invoice</a>
-            <a class="phone" href="tel:7088006129">708-800-6129</a>
-          </div>
-        </div>
+        <h1>Paying an invoice</h1>
+        <p class="lede">This page is for existing clients. After a consult, you receive an invoice by email with a secure pay link.</p>
+        <ul class="detail">
+          <li>Bank transfer is preferred. Cards are also accepted.</li>
+          <li>Card details never touch this site.</li>
+        </ul>
+        <p class="contact">Questions about an invoice: <a href="mailto:jpatterson@in-housesystems.com?subject=Invoice%20question">jpatterson@in-housesystems.com</a></p>
       </div>
     </section>
   </main>
@@ -279,8 +201,6 @@
     <div class="wrap foot">
       <span>In-House Systems LLC</span>
       <span class="foot-meta">
-        <a href="https://in-housesystems.com/practice-savings-calculator/">Calculator</a>
-        <a href="pay.html">Pay</a>
         <a href="tel:7088006129">708-800-6129</a>
         <a href="mailto:jpatterson@in-housesystems.com">jpatterson@in-housesystems.com</a>
       </span>
